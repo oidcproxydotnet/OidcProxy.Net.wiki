@@ -48,6 +48,8 @@ The following options are ___optional___:
 
 ## ErrorPage
 
+Configuring this property is __optional__.
+
 It is possible to configure a custom error page. This is the page the user will be redirected to when logging in to the identity provider fails. The identityprovider's error message will be included in the query string.
 
 Assume the host address is `www.yoursite.com` and the following value has been configured for `ErrorPage`:
@@ -60,9 +62,7 @@ Assume the host address is `www.yoursite.com` and the following value has been c
 }
 ```
 
-In this case, the user will be forwarded to the following URL when an error occurs while logging in:
-
-`https://www.yoursite.com/oops?error=foo&errordescription=lorum%20ipsum%20dolar%20sit%20amet`
+In this case, the user will be forwarded to the following URL when an error occurs while logging in: `https://www.yoursite.com/oops?error=foo&errordescription=lorum%20ipsum%20dolar%20sit%20amet`
 
 ## LandingPage
 
