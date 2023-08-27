@@ -38,7 +38,7 @@ Configure the GoCloudNative.Authentication.Bff using the following appsettings.j
 }
 ```
 
-The following options are ___optional___:
+The following settings are ___optional___:
 
 * LandingPage
 * ErrorPage
@@ -48,7 +48,7 @@ The following options are ___optional___:
 
 ## ErrorPage
 
-Configuring this property is __optional__.
+Configuring this setting is __optional__.
 
 It is possible to configure a custom error page. This is the page the user will be redirected to when logging in to the identity provider fails. The identityprovider's error message will be included in the query string.
 
@@ -66,7 +66,7 @@ In this case, the user will be forwarded to the following URL when an error occu
 
 ## LandingPage
 
-Configuring this property is __optional__. By default, after a successful login, the user is redirected to `/`.
+Configuring this setting is __optional__. By default, after a successful login, the user is redirected to `/`.
 
 Assume the host address is `www.yoursite.com` and the following value has been configured for `LandingPage`:
  
@@ -82,7 +82,21 @@ After a successful login, the user will be redirected to `https://www.yoursite.c
 ```
 
 ## SessionIdleTimeout
+
+Configuring this setting is __optional__. By default, a session will timeout after 20 minutes.
+
+The `SessionIdleTimeout` is a timespan, to configure it, use the following JSON:
+
+```json
+{
+   "SessionIdleTimeout": "00:30:00"
+}
+```
+
 ## CustomHostName
+
+
+
 ## SessionCookieName
 ## Oidc
 ## Auth0
