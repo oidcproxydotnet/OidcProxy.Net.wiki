@@ -95,6 +95,8 @@ The `SessionIdleTimeout` is a timespan, to configure it, use the following JSON:
 
 ## CustomHostName
 
+Configuring this setting is __optional__.
+
 To authenticate, the GoCloudNative.Bff.Authentication module uses the Authorization Code grant with Proof Key for Code Exchange. This authentication triggers a redirect to the identity providers `/authorize` endpoint. This requestion _must_ contain a parameter called `redirect_uri`. This is the URI the user will be forwarded to after authenticating successfully. 
 
 The value of the `redirect_uri` is generated automatically by the software. However, in some cases, this value may be incorrect. When the software is behind a reverse proxy for example. In such situations, it is likely that the hostname or the protocol (https/http) is incorrect. To force the software to use a given value, configure the following setting:
@@ -107,9 +109,31 @@ The value of the `redirect_uri` is generated automatically by the software. Howe
 }
 ```
 
-
 ## SessionCookieName
+
+Configuring this setting is __optional__. By default, the name of the cookie is `bff.cookie`.
+
+The GoCloudNative.Bff.Authentication module requires a HTTP session. This session will utilise a cookie. The name of this cookie is configurable. To change the name of the cookie, configure the following setting:
+
+```JSON
+{
+   ...
+   "SessionCookieName": "foo",
+   ...
+}
+```
 ## Oidc
+
+todo..
+
 ## Auth0
+
+todo..
+
 ## AzureAd
+
+todo..
+
 ## Yarp
+
+todo..
