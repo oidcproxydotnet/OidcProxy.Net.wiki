@@ -124,7 +124,7 @@ The GoCloudNative.Bff.Authentication module requires a HTTP session. This sessio
 ```
 ## Oidc
 
-To configure OIDC, configure the following settings:
+To configure OpenId Connect, configure the following settings:
 
 ```JSON
 {
@@ -158,7 +158,38 @@ The following settings are __optional__:
 
 ## Auth0
 
-todo..
+To configure Auth0, configure the following settings:
+
+```JSON
+{
+   ...
+   "Auth0": {
+      "ClientId": "123abc",
+      "ClientSecret": "$3cr3t",
+      "Domain": "test.eu.auth0.com",
+      "Audience": "https://www.yoursite.com/api",
+      "Scopes": [
+         "openid",
+         "profile",
+         "email",
+      ],
+      "FederatedLogout": true
+   }
+   ...
+}
+```
+
+The following settings are __required__:
+
+* ClientId
+* ClientSecret
+* Domain
+* Audience
+
+The following settings are __optional__:
+
+* Scopes
+* FederatedLogout
 
 ## AzureAd
 
