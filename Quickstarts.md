@@ -8,7 +8,7 @@
 
 ## Authentication Gateways
 
-It is possible to use the GoCloudNative.Bff.Authentication module as an authentication gateway. When you do so, it will become a stateful reverse proxy. It authenticates end-users and manages a session. It forwards requests to downstream services and includes a Bearer token in the requests.
+The GoCloudNative.Bff.Authentication module can be utilised to set up an authentication gateway. When you do so, it will become a stateful reverse proxy. It authenticates end-users and manages a session. It forwards requests to downstream services and includes a Bearer token in the requests.
 
 The following diagram shows how this pattern works:
 
