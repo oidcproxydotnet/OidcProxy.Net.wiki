@@ -31,9 +31,9 @@ Use the following `appsettings.json`:
   "Bff": {
     "LandingPage": "/account/me",
     "Oidc": {
-      "ClientId": "bff",
+      "ClientId": "clientid",
       "ClientSecret": "secret",
-      "Authority": "https://idsvrtst.azurewebsites.net/"
+      "Authority": "https://login.yoursite.com/"
     },
     "ReverseProxy": {
       "Routes": {
