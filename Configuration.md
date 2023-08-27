@@ -57,7 +57,7 @@ Assume the host address is `www.yoursite.com` and the following value has been c
 ```json
 {
    ...
-   "ErrorPage": "/oops"
+   "ErrorPage": "/oops",
    ...
 }
 ```
@@ -73,7 +73,7 @@ Assume the host address is `www.yoursite.com` and the following value has been c
 ```json
 {
    ...
-   "LandingPage": "/welcome"
+   "LandingPage": "/welcome",
    ...
 }
 
@@ -89,12 +89,23 @@ The `SessionIdleTimeout` is a timespan, to configure it, use the following JSON:
 
 ```json
 {
-   "SessionIdleTimeout": "00:30:00"
+   "SessionIdleTimeout": "00:30:00",
 }
 ```
 
 ## CustomHostName
 
+To authenticate, the GoCloudNative.Bff.Authentication module uses the Authorization Code grant with Proof Key for Code Exchange. This authentication triggers a redirect to the identity providers `/authorize` endpoint. This requestion _must_ contain a parameter called `redirect_uri`. This is the URI the user will be forwarded to after authenticating successfully. 
+
+The value of the `redirect_uri` is generated automatically by the software. However, in some cases, this value may be incorrect. When the software is behind a reverse proxy for example. In such situations, it is likely that the hostname or the protocol (https/http) is incorrect. To force the software to use a given value, configure the following setting:
+
+```JSON
+{
+   ...
+   "CustomHostName", "https://www.yoursite.com",
+   ...
+}
+```
 
 
 ## SessionCookieName
