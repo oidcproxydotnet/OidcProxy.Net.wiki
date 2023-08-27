@@ -197,4 +197,4 @@ todo..
 
 ## Yarp
 
-todo..
+The GoCloudNative.Bff.Authentication module is based on YARP. Therefor, you must provide a YARP configuration. To do so, use the YARP configuration file format: https://microsoft.github.io/reverse-proxy/articles/config-files.html#all-config-properties
