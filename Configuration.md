@@ -124,7 +124,37 @@ The GoCloudNative.Bff.Authentication module requires a HTTP session. This sessio
 ```
 ## Oidc
 
-todo..
+To configure OIDC, configure the following settings:
+
+```JSON
+{
+   ...
+   "Oidc": {
+      "ClientId": "123abc",
+      "ClientSecret": "$3cr3t",
+      "Authority": "https://login.yoursite.com",
+      "DiscoveryEndpoint": "/.well-known/openid-configuration",
+      "Scopes": [
+         "openid",
+         "profile",
+         "email",
+      ],
+      "PostLogoutRedirectEndpoint": "/bye"
+   },
+   ...
+```
+
+The following settings are __required__: 
+
+* ClientId
+* ClientSecret
+* Authority
+
+The following settings are __optional__:
+
+* DiscoveryEndpoint
+* Scopes
+* PostLogoutRedirectEndpoint
 
 ## Auth0
 
