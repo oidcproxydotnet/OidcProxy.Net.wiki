@@ -89,7 +89,9 @@ The `SessionIdleTimeout` is a timespan, to configure it, use the following JSON:
 
 ```json
 {
+   ...
    "SessionIdleTimeout": "00:30:00",
+   ...
 }
 ```
 
