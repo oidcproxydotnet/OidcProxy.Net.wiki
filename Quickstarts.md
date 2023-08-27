@@ -8,6 +8,30 @@
 
 ## Authentication Gateways
 
+It is possible to use the GoCloudNative.Bff.Authentication module as an authentication gateway. When you do so, it will become a stateful reverse proxy. It authenticates end-users and manages a session. It forwards requests to downstream services and includes a Bearer token in the requests.
+
+The following diagram shows how this pattern works:
+
+```mermaid
+graph TD;
+    Browser-->Bff[GoCloudNative.Bff]
+    Bff-->Browser
+    Bff-->CDN
+    CDN-->Bff
+    Bff-->Api1
+    Api1-->Bff
+    Bff-->Api2
+    Api2-->Bff
+```
+
+* The browser interacts with the BFF. The user navigates to the site where the BFF is hosted.
+* The BFF forwards requests to downstream services.
+* If the user has not authenticated, the user may be redirected to the identity provider to authenticate.
+* When you are hosting an NX site, for example, the static content of the site can be loaded from the CDN.
+* API requests are forwarded to downstream services. If the user has authenticated, these requests will contain a Bearer token.
+
+To set this up, follow these instructions:
+
 ### OpenId Connect
 
 To set up an authentication gateway using GoCloudNative.Bff.Authentication using IdentityServer or KeyCloak, execute the following commands:
