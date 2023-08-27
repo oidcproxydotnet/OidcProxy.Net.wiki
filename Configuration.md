@@ -66,7 +66,20 @@ In this case, the user will be forwarded to the following URL when an error occu
 
 ## LandingPage
 
+Configuring this property is __optional__. By default, after a successful login, the user is redirected to `/`.
 
+Assume the host address is `www.yoursite.com` and the following value has been configured for `LandingPage`:
+ 
+```json
+{
+   ...
+   "LandingPage": "/welcome"
+   ...
+}
+
+After a successful login, the user will be redirected to `https://www.yoursite.com/welcome`;
+
+```
 
 ## SessionIdleTimeout
 ## CustomHostName
