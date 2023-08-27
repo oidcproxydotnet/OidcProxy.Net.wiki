@@ -193,7 +193,24 @@ The following settings are __optional__:
 
 ## AzureAd
 
-todo..
+To configure AzureAd, configure the following settings:
+
+```JSON
+{
+   "AzureAd": {
+      "ClientId": "123abc",
+      "ClientSecret": "$3cr3t",
+      "Scopes": [
+        "openid",
+        "profile",
+        "offline_access",
+        "https://test.onmicrosoft.com/api/test/weatherforecast.read"
+      ]
+   }
+}
+```
+
+All settings are required.
 
 ## Yarp
 
