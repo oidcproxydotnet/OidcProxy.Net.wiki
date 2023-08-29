@@ -2,6 +2,36 @@
 
 ## Angular Bff's
 
+BFF is an abbreviation for Back-end for Front-End. In a dotnet ecosystem, an easy way to accomplish this is by using the dotnet Angular template (`dotnet new template`). This will create ASPNET Core runtime which serves the javascript files for the SPA. It even creates a REST endpoint which returns a weatherforecast.
+
+By adding the `GoCloudNative.Authentication.Bff` package to this solution, the ASPNET Core runtime will start behaving like a reverse proxy. It will also become stateful, so that the user can authenticate. 
+
+This is a sensible approach if you have a typical Angular application which uses one or more API's and you want to move token-exchange to the server-side. This will result in the following architecture:
+
+
+```mermaid
+C4Context
+      title System Context diagram for a BFF that's used as an authentication gateway
+      Enterprise_Boundary(b0, "Internet") {
+        Person(endUser, "End-user")
+ 
+        System(Idp, "Identity provider")
+
+        Enterprise_Boundary(b1, "Dmz") {
+
+          System(Bff, "ASPNET Core Angular Site + GoCloudNative.Authentication.Bff", "Authenticates and users and forwards their requests downstream")
+          
+          System(Api1, "Some API")
+        }
+      }
+
+
+      BiRel(endUser, Bff, "Interacts with (via browser)")
+      BiRel(endUser, Idp, "Authenticates")
+      BiRel(Bff, Idp, "Requests authentication")
+      BiRel(Bff, Api1, "Requests + ACCESS_TOKEN")
+```
+
 ### OpenId Connect
 ### Auth0
 ### AzureAd
