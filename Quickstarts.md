@@ -37,8 +37,8 @@ C4Context
       BiRel(endUser, Idp, "Authenticates")
       BiRel(Bff, Idp, "Requests authentication")
       BiRel(Bff, Cdn, "DIST/*")
-      BiRel(Bff, Api1, "HTTP requests + ACCESS_TOKEN")
-      BiRel(Bff, Api2, "HTTP requests + ACCESS_TOKEN")
+      BiRel(Bff, Api1, "Requests + ACCESS_TOKEN")
+      BiRel(Bff, Api2, "Requests + ACCESS_TOKEN")
 ```
 
 * The browser interacts with the BFF. The user navigates to the site where the BFF is hosted.
