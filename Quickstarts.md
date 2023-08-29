@@ -181,3 +181,85 @@ app.Run();
 ```
 
 ### AzureAd
+
+To set up an authentication gateway using GoCloudNative.Bff.Authentication using Azure Active Directory, execute the following commands:
+
+```pwsh
+dotnet new web
+dotnet add package GoCloudNative.Bff.Authentication.AzureAd
+```
+
+Use the following `appsettings.json`:
+
+```json
+
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AzureAd": {
+    "ClientId": "{yourClientId}",
+    "ClientSecret": "{yourClientSecret}",
+    "TenantId": "{yourTenantId}",
+    "DiscoveryEndpoint": "{https://login.microsoftonline.com/{tenantId}/v2.0/.well-known/openid-configuration}",
+    "Scopes": [
+      "openid", "profile", "offline_access", "https://yourDomain.onmicrosoft.com/test/api1"
+    ]
+  },
+  "AllowedHosts": "*",
+  "Bff": {
+    "LandingPage": "/hello",
+    "AzureAd": {
+      "ClientId": "{yourClientId}",
+      "ClientSecret": "{yourClientSecret}",
+      "Scopes": [
+        "openid",
+        "profile",
+        "offline_access",
+        "https://foo.onmicrosoft.com/api/test/weatherforecast.read"
+      ]
+    },
+    "ReverseProxy": {
+      "Routes": {
+        "api": {
+          "ClusterId": "api",
+          "Match": {
+            "Path": "/api/{*any}"
+          }
+        }
+      },
+      "Clusters": {
+        "api": {
+          "Destinations": {
+            "api/node1": {
+              "Address": "https://{your_api}/"
+            }
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+And use the following `program.cs`:
+
+```csharp
+using GoCloudNative.Bff.Authentication.AzureAd;
+using GoCloudNative.Bff.Authentication.ModuleInitializers;
+
+var builder = WebApplication.CreateBuilder(args);
+
+var aadConfig = builder.Configuration
+    .GetSection("bff")
+    .Get<AzureAdBffConfig>();
+
+builder.Services.AddBff(aadConfig);
+
+var app = builder.Build();
+
+app.UseBff();
+```
