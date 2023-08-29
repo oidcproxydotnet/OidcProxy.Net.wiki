@@ -31,10 +31,10 @@ C4Context
       }
 
 
-      BiRel(endUser, Bff, "Uses")
-      BiRel(Bff, Cdn, "Uses")
-      BiRel(Bff, Api1, "Uses")
-      BiRel(Bff, Api2, "Uses")
+      BiRel(endUser, Bff, "Interacts with (via browser)")
+      BiRel(Bff, Cdn, "Gets resources required to load SPA")
+      BiRel(Bff, Api1, "Forwards API requests to")
+      BiRel(Bff, Api2, "Forwards API requests to")
 ```
 
 * The browser interacts with the BFF. The user navigates to the site where the BFF is hosted.
