@@ -18,12 +18,9 @@ C4Context
       Enterprise_Boundary(b0, "Internet") {
         Person(endUser, "End-user")
 
-        System(Browser, "Browser", "Allows user to see sites")
-
         Enterprise_Boundary(b1, "Dmz") {
 
           System(Bff, "Bff Authentication Gateway", "Authenticates and users and forwards their requests downstream")
-
 
           System_Boundary(b2, "'Downstream'") {
             System(Cdn, "CDN")
@@ -33,8 +30,8 @@ C4Context
         }
       }
 
-      BiRel(endUser, Browser, "Uses")
-      BiRel(Browser, Bff, "Uses")
+
+      BiRel(endUser, Bff, "Uses")
       BiRel(Bff, Cdn, "Uses")
       BiRel(Bff, Api1, "Uses")
       BiRel(Bff, Api2, "Uses")
