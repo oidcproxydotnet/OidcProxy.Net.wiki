@@ -26,7 +26,7 @@ C4Context
 
 
           System_Boundary(b2, "'Downstream'") {
-            System(Cdn, "Where the 'Dist' file of the SPA is hosted.")
+            System(Cdn, "CDN")
             System(Api1, "Some API")
             System(Api2, "Some API")
           }
