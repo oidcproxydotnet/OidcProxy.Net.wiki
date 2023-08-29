@@ -76,10 +76,9 @@ Assume the host address is `www.yoursite.com` and the following value has been c
    "LandingPage": "/welcome",
    ...
 }
-
-After a successful login, the user will be redirected to `https://www.yoursite.com/welcome`;
-
 ```
+
+After a successful login, the user will be redirected to `https://www.yoursite.com/welcome`.
 
 ## SessionIdleTimeout
 
