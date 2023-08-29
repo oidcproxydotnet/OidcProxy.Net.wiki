@@ -17,6 +17,8 @@ C4Context
       title System Context diagram for a BFF that's used as an authentication gateway
       Enterprise_Boundary(b0, "Internet") {
         Person(endUser, "End-user")
+ 
+        System(Idp, "Identity provider")
 
         Enterprise_Boundary(b1, "Dmz") {
 
@@ -32,6 +34,8 @@ C4Context
 
 
       BiRel(endUser, Bff, "Interacts with (via browser)")
+      BiRel(endUser, Idp, "Authenticates")
+      BiRel(Bff, Idp, "Requests authentication")
       BiRel(Bff, Cdn, "Gets resources required to load SPA")
       BiRel(Bff, Api1, "Forwards API requests to")
       BiRel(Bff, Api2, "Forwards API requests to")
