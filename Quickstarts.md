@@ -23,9 +23,13 @@ C4Context
         Enterprise_Boundary(b1, "Dmz") {
 
           System(Bff, "Bff Authentication Gateway", "Authenticates and users and forwards their requests downstream")
-          System(Cdn, "Where the 'Dist' file of the SPA is hosted.")
-          System(Api1, "Some API")
-          System(Api2, "Some API")
+
+
+          System_Boundary(b2, "'Downstream'") {
+            System(Cdn, "Where the 'Dist' file of the SPA is hosted.")
+            System(Api1, "Some API")
+            System(Api2, "Some API")
+          }
         }
       }
 
