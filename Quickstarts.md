@@ -13,15 +13,27 @@ The GoCloudNative.Bff.Authentication module can be utilised to set up an authent
 The following diagram shows how this pattern works:
 
 ```mermaid
-graph TD;
-    Browser-->Bff[GoCloudNative.Bff]
-    Bff-->Browser
-    Bff-->CDN
-    CDN-->Bff
-    Bff-->Api1
-    Api1-->Bff
-    Bff-->Api2
-    Api2-->Bff
+C4Context
+      title System Context diagram for a BFF that's used as an authentication gateway
+      Enterprise_Boundary(b0, "Internet") {
+        Person(endUser, "End-user")
+
+        System(Browser, "Browser", "Allows user to see sites")
+
+        Enterprise_Boundary(b1, "Dmz") {
+
+          System(Bff, "Bff Authentication Gateway", "Authenticates and users and forwards their requests downstream")
+          System(Cdn, "Where the 'Dist' file of the SPA is hosted.")
+          System(Api1, "Some API")
+          System(Api2, "Some API")
+        }
+      }
+
+      BiRel(endUser, Browser, "Uses")
+      BiRel(Browser, Bff, "Uses")
+      BiRel(Bff, Cdn, "Uses")
+      BiRel(Bff, Api1, "Uses")
+      BiRel(Bff, Api2, "Uses")
 ```
 
 * The browser interacts with the BFF. The user navigates to the site where the BFF is hosted.
