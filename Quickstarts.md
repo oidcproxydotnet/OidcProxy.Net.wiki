@@ -34,6 +34,127 @@ C4Context
 
 ### OpenId Connect
 ### Auth0
+
+To set up an ASPNET Core Angular BFF, execute the following commands first:
+
+```pwsh
+dotnet new angular
+dotnet add package GoCloudNative.Bff.Authentication.Auth0
+```
+
+Create use the following appsettings.json file:
+
+```json
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "ConnectionStrings": {
+    "Redis": ""
+  },
+  "AllowedHosts": "*",
+  "Bff": {
+    "Auth0": {
+      "ClientId": "{yourClientId}",
+      "ClientSecret": "{yourClientSecret}",
+      "Domain": "{yourDomain}",
+      "Audience": "{yourAudience}",
+      "FederatedLogout": false,
+      "Scopes": [
+        "openid",
+        "profile",
+        "offline_access"
+      ]
+    },
+    "ReverseProxy": {
+      "Routes": {
+        "api": {
+          "ClusterId": "api",
+          "Match": {
+            "Path": "/api/{*any}"
+          }
+        }
+      },
+      "Clusters": {
+        "api": {
+          "Destinations": {
+            "api/node1": {
+              "Address": "http://localhost:8080/"
+            }
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+Use the following `Program.cs`:
+
+```csharp
+using GoCloudNative.Bff.Authentication.Auth0;
+using GoCloudNative.Bff.Authentication.ModuleInitializers;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// Add services to the container.
+
+builder.Services.AddControllersWithViews();
+
+var config = builder.Configuration
+    .GetSection("Bff")
+    .Get<Auth0BffConfig>();
+
+builder.Services.AddBff(config);
+
+var app = builder.Build();
+
+if (!app.Environment.IsDevelopment())
+{
+    app.UseHsts();
+}
+
+app.UseHttpsRedirection();
+app.UseStaticFiles();
+app.UseRouting();
+
+app.UseBff();
+
+app.MapFallbackToFile("index.html");
+
+app.Run();
+```
+
+Make sure traffic can reach the BFF by changing the `/clientapp/proxy.conf.js` to the following:
+
+```javascript
+const { env } = require('process');
+
+const target = env.ASPNETCORE_HTTPS_PORT ? `https://localhost:${env.ASPNETCORE_HTTPS_PORT}` :
+  env.ASPNETCORE_URLS ? env.ASPNETCORE_URLS.split(';')[0] : 'http://localhost:5861';
+
+const PROXY_CONFIG = [
+  {
+    context: [
+      "/api", // To forward requests to the api
+      "/account" // To handle authentication-related requests
+   ],
+    target: target,
+    secure: false,
+    headers: {
+      Connection: 'Keep-Alive'
+    }
+  }
+]
+
+module.exports = PROXY_CONFIG;
+```
+
+That's it. Run the site.
+
 ### AzureAd
 
 ## Authentication Gateways
