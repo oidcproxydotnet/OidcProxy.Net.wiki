@@ -153,7 +153,9 @@ const PROXY_CONFIG = [
 module.exports = PROXY_CONFIG;
 ```
 
-That's it. Run the site.
+Run the site.
+
+Check out a working sample here: https://github.com/thecloudnativewebapp/GoCloudNative.Bff/tree/main/docs/demos/spa-bffs/auth0/src
 
 ### AzureAd
 
