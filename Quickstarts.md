@@ -32,7 +32,6 @@ C4Context
       BiRel(Bff, Api1, "Requests + ACCESS_TOKEN")
 ```
 
-### OpenId Connect
 ### Auth0
 
 To set up an ASPNET Core Angular BFF, execute the following commands first:
@@ -156,8 +155,6 @@ module.exports = PROXY_CONFIG;
 Run the site.
 
 Check out a working sample here: https://github.com/thecloudnativewebapp/GoCloudNative.Bff/tree/main/docs/demos/spa-bffs/auth0/src
-
-### AzureAd
 
 ## Authentication Gateways
 
