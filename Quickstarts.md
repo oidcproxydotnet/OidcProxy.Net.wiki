@@ -1,6 +1,6 @@
 # Quickstarts
 
-## Angular Bff's
+## Angular Bffs
 
 BFF is an abbreviation for Back-end for Front-End. In a dotnet ecosystem, an easy way to accomplish this is by using the dotnet Angular template (`dotnet new template`). This will create ASPNET Core runtime which serves the javascript files for the SPA. It even creates a REST endpoint which returns a weatherforecast.
 
