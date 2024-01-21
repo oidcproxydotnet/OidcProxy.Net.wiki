@@ -1,6 +1,6 @@
-The GoCloudNative.Bff.Authentication module is built with extendability in mind. It is possible to:
+The OidcProxy.Net module is built with extendability in mind. It is possible to:
 
-* Implement a custom implementation of the authorization code grant which allows you to connect your BFF to any identity provider you like.
+* Implement a custom implementation of the authorization code grant which allows you to connect your app or API to any identity provider you like.
 * Implement a claim-transformation module which allows you to filter and extend the claims that are displayed in the /me endpoint.
 * Implement a authentication callback handler to process a successful authentication in any way you seem fit.
 
@@ -12,7 +12,7 @@ However we identify two cases where there's a need for customisation:
 * Not every identity provider is 100% OpenID Connect compliant. In those cases, this software doesn't work without modifications.
 * Not every use-case justifies the complexity.
 
-At the core of the GoCloudNative.Bff, there is the IIdentityProvider interface. It implements the OAuth2 “flow” as depicted in the following diagram:
+At the core of the OidcProxy.Net, there is the IIdentityProvider interface. It implements the OAuth2 “flow” as depicted in the following diagram:
 
 ![](https://raw.githubusercontent.com/thecloudnativewebapp/GoCloudNative.Bff/main/docs/gocloudnative.org/content/Diagrams/auth_code-sequence-diagram.png)
 
@@ -147,7 +147,7 @@ By default, this module displays all claims that are available in the `id_token`
 
 ```csharp
 using System.IdentityModel.Tokens.Jwt;
-using GoCloudNative.Bff.Authentication.OpenIdConnect;
+using OidcProxy.Net.OpenIdConnect;
 
 namespace Host;
 
@@ -169,7 +169,7 @@ public class MyClaimsTransformation : IClaimsTransformation
 Bootstrap it in the `program.cs` like demonstrated in this snippet:
 
 ```csharp
-builder.Services.AddBff(config, o =>
+builder.Services.AddOidcProxy(config, o =>
 {
     o.AddClaimsTransformation<MyClaimsTransformation>();
 });
@@ -186,7 +186,7 @@ This functionality is built to support use-cases like:
 To achieve this, implement the following code:
 
 ```csharp
-using GoCloudNative.Bff.Authentication;
+using OidcProxy.Net.Authentication;
 
 namespace Foobar;
 
@@ -223,7 +223,7 @@ public class CustomAuthenticationCallbackHandler : IAuthenticationCallbackHandle
 And register the callback-handler in the `Program.cs` as demonstrated in the following snippet:
 
 ```csharp
-builder.Services.AddBff(config, o =>
+builder.Services.AddOidcProxy(config, o =>
 {
     o.AddAuthenticationCallbackHandler<TestAuthenticationCallbackHandler>();
 });
