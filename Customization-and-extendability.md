@@ -40,7 +40,7 @@ Assume you want to implement the authorization code flow to connect to a legacy 
 
 ```csharp
 using System.Text;
-using GoCloudNative.Bff.Authentication.IdentityProviders;
+using OidcProxy.Net.Authentication.IdentityProviders;
 using Newtonsoft.Json.Linq;
 
 namespace YourApp;
@@ -119,12 +119,12 @@ This code demonstrates how to implement an Identity Provider. As demonstrated in
 After you have completed your implementation of the IIdentityProvider interface, you must register it. You can do so by writing the following `Program.cs`:
 
 ```csharp
-using GoCloudNative.Bff.Authentication.OpenIdConnect;
-using GoCloudNative.Bff.Authentication.ModuleInitializers;
+using OidcProxy.Net.Authentication.OpenIdConnect;
+using OidcProxy.Net.Authentication.ModuleInitializers;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddSecurityBff(o =>
+builder.Services.AddOidcProxy(o =>
 {
     var options = builder.Configuration.GetSection("LegacyServer").Get<LegacyServerConfig>();
     o.RegisterIdentityProvider<LegacyIdentityProvider, LegacyServerConfig>(options);
@@ -135,7 +135,7 @@ var app = builder.Build();
 
 app.UseRouting();
 
-app.UseSecurityBff();
+app.UseOidcProxy();
 
 app.Run();
 ```
