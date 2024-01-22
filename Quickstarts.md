@@ -38,7 +38,7 @@ To set up an ASPNET Core Angular BFF, execute the following commands first:
 
 ```pwsh
 dotnet new angular
-dotnet add package GoCloudNative.Bff.Authentication.Auth0
+dotnet add package OidcProxy.Net.Auth0
 ```
 
 Create use the following appsettings.json file:
@@ -55,7 +55,7 @@ Create use the following appsettings.json file:
     "Redis": ""
   },
   "AllowedHosts": "*",
-  "Bff": {
+  "OidcProxy": {
     "Auth0": {
       "ClientId": "{yourClientId}",
       "ClientSecret": "{yourClientSecret}",
@@ -94,8 +94,7 @@ Create use the following appsettings.json file:
 Use the following `Program.cs`:
 
 ```csharp
-using GoCloudNative.Bff.Authentication.Auth0;
-using GoCloudNative.Bff.Authentication.ModuleInitializers;
+using OidcProxy.Net.Auth0;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -104,10 +103,10 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 
 var config = builder.Configuration
-    .GetSection("Bff")
-    .Get<Auth0BffConfig>();
+    .GetSection("OidcProxy")
+    .Get<Auth0ProxyConfig>();
 
-builder.Services.AddBff(config);
+builder.Services.AddAuth0Proxy(config);
 
 var app = builder.Build();
 
@@ -120,7 +119,7 @@ app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();
 
-app.UseBff();
+app.UseAuth0Proxy();
 
 app.MapFallbackToFile("index.html");
 
@@ -205,7 +204,7 @@ To set up an authentication gateway using GoCloudNative.Bff.Authentication using
 
 ```pwsh
 dotnet new web
-dotnet add package GoCloudNative.Bff.Authentication.OpenIdConnect
+dotnet add package OidcProxy.Net.OpenIdConnect
 ```
 
 Use the following `appsettings.json`:
@@ -219,7 +218,7 @@ Use the following `appsettings.json`:
     }
   },
   "AllowedHosts": "*",
-  "Bff": {
+  "OidcProxy": {
     "LandingPage": "/account/me",
     "Oidc": {
       "ClientId": "clientid",
@@ -252,20 +251,20 @@ Use the following `appsettings.json`:
 And use the following `program.cs`:
 
 ```csharp
-using GoCloudNative.Bff.Authentication.ModuleInitializers;
-using GoCloudNative.Bff.Authentication.OpenIdConnect;
+using OidcProxy.Net.ModuleInitializers;
+using OidcProxy.Net.OpenIdConnect;
 
 var builder = WebApplication.CreateBuilder(args);
 
 var config = builder.Configuration
     .GetSection("Bff")
-    .Get<OidcBffConfig>();
+    .Get<OidcProxyConfig>();
 
-builder.Services.AddBff(config);
+builder.Services.AddOidcProxy(config);
 
 var app = builder.Build();
 
-app.UseBff();
+app.UseOidcProxy();
 
 app.Run();
 ```
@@ -276,7 +275,7 @@ To set up an authentication gateway using GoCloudNative.Bff.Authentication using
 
 ```pwsh
 dotnet new web
-dotnet add package GoCloudNative.Bff.Authentication.Auth0
+dotnet add package OidcProxy.Net.Auth0
 ```
 
 Use the following `appsettings.json`:
@@ -290,7 +289,7 @@ Use the following `appsettings.json`:
     }
   },
   "AllowedHosts": "*",
-  "Bff": {
+  "OidcProxy": {
     "LandingPage": "/account/me",
     "Auth0": {
       "ClientId": "{yourClientId}",
@@ -329,31 +328,31 @@ Use the following `appsettings.json`:
 And use the following `program.cs`:
 
 ```csharp
-using GoCloudNative.Bff.Authentication.Auth0;
-using GoCloudNative.Bff.Authentication.ModuleInitializers;
+using OidcProxy.Net.Auth0;
+using OidcProxy.Net.ModuleInitializers;
 
 var builder = WebApplication.CreateBuilder(args);
 
 var config = builder.Configuration
-    .GetSection("Bff")
-    .Get<Auth0BffConfig>();
+    .GetSection("OidcProxy")
+    .Get<Auth0ProxyConfig>();
 
-builder.Services.AddBff(config);
+builder.Services.AddAuth0Proxy(config);
 
 var app = builder.Build();
 
-app.UseBff();
+app.UseAuth0Proxy();
 
 app.Run();
 ```
 
-### AzureAd
+### EntraId
 
-To set up an authentication gateway using GoCloudNative.Bff.Authentication using Azure Active Directory, execute the following commands:
+To set up an authentication gateway using OidcProxy.Net using Microsoft EntraId, execute the following commands:
 
 ```pwsh
 dotnet new web
-dotnet add package GoCloudNative.Bff.Authentication.AzureAd
+dotnet add package OidcProxy.Net.EntraId
 ```
 
 Use the following `appsettings.json`:
@@ -367,7 +366,7 @@ Use the following `appsettings.json`:
       "Microsoft.AspNetCore": "Warning"
     }
   },
-  "AzureAd": {
+  "EntraId": {
     "ClientId": "{yourClientId}",
     "ClientSecret": "{yourClientSecret}",
     "TenantId": "{yourTenantId}",
@@ -377,7 +376,7 @@ Use the following `appsettings.json`:
     ]
   },
   "AllowedHosts": "*",
-  "Bff": {
+  "OidcProxy": {
     "LandingPage": "/hello",
     "AzureAd": {
       "ClientId": "{yourClientId}",
@@ -415,18 +414,18 @@ Use the following `appsettings.json`:
 And use the following `program.cs`:
 
 ```csharp
-using GoCloudNative.Bff.Authentication.AzureAd;
-using GoCloudNative.Bff.Authentication.ModuleInitializers;
+using OidcProxy.Net.EntraId;
+using OidcProxy.Net.ModuleInitializers;
 
 var builder = WebApplication.CreateBuilder(args);
 
-var aadConfig = builder.Configuration
-    .GetSection("bff")
-    .Get<AzureAdBffConfig>();
+var entraIdConfig = builder.Configuration
+    .GetSection("OidcProxy")
+    .Get<EntraIdProxyConfig>();
 
-builder.Services.AddBff(aadConfig);
+builder.Services.AddEntraIdProxy(entraIdConfig);
 
 var app = builder.Build();
 
-app.UseBff();
+app.UseEntraIdProxy();
 ```
