@@ -199,14 +199,20 @@ public class CustomAuthenticationCallbackHandler : IAuthenticationCallbackHandle
         _logger = logger;
     }
     
-    public async Task<IResult> OnAuthenticationFailed(HttpContext context, string defaultRedirectUrl)
+    public async Task<IResult> OnAuthenticationFailed(HttpContext context, 
+        string defaultLandingPage, 
+        string? userPreferredLandingPage)
     {
         _logger.LogInformation("Your custom log-entry");
 
         return Results.Redirect(defaultRedirectUrl);
     }
 
-    public async Task<IResult> OnAuthenticated(HttpContext context, string defaultRedirectUrl)
+    public override Task<IResult> OnAuthenticated(HttpContext context, 
+        JwtPayload? payload,
+        string defaultLandingPage, 
+        string? userPreferredLandingPage)
+    {
     {
         _logger.LogInformation("Your custom log-entry");
         
