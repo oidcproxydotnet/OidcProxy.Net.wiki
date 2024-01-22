@@ -9,7 +9,7 @@ Configure the OidcProxy.Net using the following appsettings.json:
     "ErrorPage": "/oops",
     "SessionIdleTimeout": "00:30:00",
     "CustomHostName": "https://www.yoursite.org",
-    "SessionCookieName": "foo.bar",
+    "CookieName": "foo.bar",
     "Oidc": {
       "ClientId": "{clienid}",
       "ClientSecret": "{clientsecret}",
@@ -44,7 +44,7 @@ The following settings are ___optional___:
 * ErrorPage
 * SessionIdleTimeout
 * CustomHostName
-* SessionCookieName
+* CookieName
 
 ## ErrorPage
 
@@ -110,7 +110,7 @@ The value of the `redirect_uri` is generated automatically by the software. Howe
 }
 ```
 
-## SessionCookieName
+## CookieName
 
 Configuring this setting is __optional__. By default, the name of the cookie is `oidcproxy.cookie`. <ins>It is highly recommended to change this name</ins>. Preferably to something like a UUID/GUID. That way a potential attacker cannot collect any information about the way your application is built.
 
@@ -192,13 +192,13 @@ The following settings are __optional__:
 * Scopes
 * FederatedLogout
 
-## AzureAd
+## EntraId
 
-To configure AzureAd, configure the following settings:
+To configure EntraId, configure the following settings:
 
 ```JSON
 {
-   "AzureAd": {
+   "EntraId": {
       "ClientId": "123abc",
       "ClientSecret": "$3cr3t",
       "Scopes": [
