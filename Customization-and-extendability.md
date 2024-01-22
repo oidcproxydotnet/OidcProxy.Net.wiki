@@ -40,7 +40,7 @@ Assume you want to implement the authorization code flow to connect to a legacy 
 
 ```csharp
 using System.Text;
-using OidcProxy.Net.Authentication.IdentityProviders;
+using OidcProxy.Net.IdentityProviders;
 using Newtonsoft.Json.Linq;
 
 namespace YourApp;
@@ -119,8 +119,8 @@ This code demonstrates how to implement an Identity Provider. As demonstrated in
 After you have completed your implementation of the IIdentityProvider interface, you must register it. You can do so by writing the following `Program.cs`:
 
 ```csharp
-using OidcProxy.Net.Authentication.OpenIdConnect;
-using OidcProxy.Net.Authentication.ModuleInitializers;
+using OidcProxy.Net.OpenIdConnect;
+using OidcProxy.Net.ModuleInitializers;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -186,7 +186,7 @@ This functionality is built to support use-cases like:
 To achieve this, implement the following code:
 
 ```csharp
-using OidcProxy.Net.Authentication;
+using OidcProxy.Net;
 
 namespace Foobar;
 
