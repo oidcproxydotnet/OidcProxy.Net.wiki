@@ -37,127 +37,25 @@ C4Context
 To set up an ASPNET Core Angular BFF, execute the following commands first:
 
 ```pwsh
-dotnet new angular
-dotnet add package OidcProxy.Net.Auth0
+
+# Step 1:
+# Download and install the template-pack
+dotnet new install OidcProxy.Net.Templates
+
+# Step 2:
+# Scaffold an Angular App + ASP.NET Core Identity-Aware BFF
+dotnet new OidcProxy.Net.Angular --backend "https://api.myapp.com"
+    --idp "https://idp.myapp.com"
+    --clientId xyz
+    --clientSecret abc
+
 ```
 
-Create use the following appsettings.json file:
-
-```json
-{
-  "Logging": {
-    "LogLevel": {
-      "Default": "Information",
-      "Microsoft.AspNetCore": "Warning"
-    }
-  },
-  "ConnectionStrings": {
-    "Redis": ""
-  },
-  "AllowedHosts": "*",
-  "OidcProxy": {
-    "Auth0": {
-      "ClientId": "{yourClientId}",
-      "ClientSecret": "{yourClientSecret}",
-      "Domain": "{yourDomain}",
-      "Audience": "{yourAudience}",
-      "FederatedLogout": false,
-      "Scopes": [
-        "openid",
-        "profile",
-        "offline_access"
-      ]
-    },
-    "ReverseProxy": {
-      "Routes": {
-        "api": {
-          "ClusterId": "api",
-          "Match": {
-            "Path": "/api/{*any}"
-          }
-        }
-      },
-      "Clusters": {
-        "api": {
-          "Destinations": {
-            "api/node1": {
-              "Address": "http://localhost:8080/"
-            }
-          }
-        }
-      }
-    }
-  }
-}
-```
-
-Use the following `Program.cs`:
-
-```csharp
-using OidcProxy.Net.Auth0;
-
-var builder = WebApplication.CreateBuilder(args);
-
-// Add services to the container.
-
-builder.Services.AddControllersWithViews();
-
-var config = builder.Configuration
-    .GetSection("OidcProxy")
-    .Get<Auth0ProxyConfig>();
-
-builder.Services.AddAuth0Proxy(config);
-
-var app = builder.Build();
-
-if (!app.Environment.IsDevelopment())
-{
-    app.UseHsts();
-}
-
-app.UseHttpsRedirection();
-app.UseStaticFiles();
-app.UseRouting();
-
-app.UseAuth0Proxy();
-
-app.MapFallbackToFile("index.html");
-
-app.Run();
-```
-
-Make sure traffic can reach the BFF by changing the `/clientapp/proxy.conf.js` to the following:
-
-```javascript
-const { env } = require('process');
-
-const target = env.ASPNETCORE_HTTPS_PORT ? `https://localhost:${env.ASPNETCORE_HTTPS_PORT}` :
-  env.ASPNETCORE_URLS ? env.ASPNETCORE_URLS.split(';')[0] : 'http://localhost:5861';
-
-const PROXY_CONFIG = [
-  {
-    context: [
-      "/api", // To forward requests to the api
-      "/account" // To handle authentication-related requests
-   ],
-    target: target,
-    secure: false,
-    headers: {
-      Connection: 'Keep-Alive'
-    }
-  }
-]
-
-module.exports = PROXY_CONFIG;
-```
-
-Run the site.
-
-Check out a working sample here: https://github.com/thecloudnativewebapp/GoCloudNative.Bff/tree/main/docs/demos/spa-bffs/auth0/src
+This generates an empty Angular site, hosted in an ASP.NET Core Web Application. The web application authenticates via the OidcProxy.
 
 ## Authentication Gateways
 
-The GoCloudNative.Bff.Authentication module can be utilised to set up an authentication gateway. When you do so, it will become a stateful reverse proxy. It authenticates end-users and manages a session. It forwards requests to downstream services and includes a Bearer token in the requests.
+OidcProxy.Net can be utilised to set up an authentication gateway. When you do so, it will become a stateful reverse proxy. It authenticates end-users and manages a session. It forwards requests to downstream services and includes a Bearer token in the requests.
 
 The following diagram shows how this pattern works:
 
@@ -203,75 +101,23 @@ To set this up, follow these instructions:
 To set up an authentication gateway using GoCloudNative.Bff.Authentication using IdentityServer or KeyCloak, execute the following commands:
 
 ```pwsh
-dotnet new web
-dotnet add package OidcProxy.Net.OpenIdConnect
+# Step 1:
+# Download and install the template-pack
+dotnet new install OidcProxy.Net.Templates
+
+# Step 2:
+# Scaffold the proxy
+dotnet new OidcProxy.Net--backend "https://api.myapp.com"
+    --idp "https://idp.myapp.com"
+    --clientId xyz
+    --clientSecret abc
 ```
 
-Use the following `appsettings.json`:
-
-```json
-{
-  "Logging": {
-    "LogLevel": {
-      "Default": "Information",
-      "Microsoft.AspNetCore": "Warning"
-    }
-  },
-  "AllowedHosts": "*",
-  "OidcProxy": {
-    "LandingPage": "/account/me",
-    "Oidc": {
-      "ClientId": "clientid",
-      "ClientSecret": "secret",
-      "Authority": "https://login.yoursite.com/"
-    },
-    "ReverseProxy": {
-      "Routes": {
-        "api": {
-          "ClusterId": "api",
-          "Match": {
-            "Path": "/api/{*any}"
-          }
-        }
-      },
-      "Clusters": {
-        "api": {
-          "Destinations": {
-            "api/node1": {
-              "Address": "https://yourapi/"
-            }
-          }
-        }
-      }
-    }
-  }
-}
-```
-
-And use the following `program.cs`:
-
-```csharp
-using OidcProxy.Net.ModuleInitializers;
-using OidcProxy.Net.OpenIdConnect;
-
-var builder = WebApplication.CreateBuilder(args);
-
-var config = builder.Configuration
-    .GetSection("Bff")
-    .Get<OidcProxyConfig>();
-
-builder.Services.AddOidcProxy(config);
-
-var app = builder.Build();
-
-app.UseOidcProxy();
-
-app.Run();
-```
+This generates an ASP.NET Core Web Application with the OidcProxy in it.
 
 ### Auth0
 
-To set up an authentication gateway using GoCloudNative.Bff.Authentication using Auth0, execute the following commands:
+To set up an authentication gateway using OidcProxy.Net using Auth0, execute the following commands:
 
 ```pwsh
 dotnet new web
