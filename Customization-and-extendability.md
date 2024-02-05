@@ -141,9 +141,9 @@ app.Run();
 ```
 
 
-## Filtering the claims displayed in the /account/me endpoint
+## Filtering the claims displayed in the /.auth/me endpoint
 
-By default, this module displays all claims that are available in the `id_token` in the /account/me endpoint. If this does not fit your use-case, you can implement the `IClaimsTransformation` class as demonstrated in this code sample:
+By default, this module displays all claims that are available in the `id_token` in the /.auth/me endpoint. If this does not fit your use-case, you can implement the `IClaimsTransformation` class as demonstrated in this code sample:
 
 ```csharp
 using System.IdentityModel.Tokens.Jwt;
