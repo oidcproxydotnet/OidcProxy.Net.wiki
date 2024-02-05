@@ -1,3 +1,14 @@
+--------------------------
+
+Table of contents:
+
+* [Implementing a custom authentication handler](https://github.com/thecloudnativewebapp/OidcProxy.Net/wiki/Customization-and-extendability#implementing-a-custom-authentication-handler)
+* [Implementing a custom Token Parser](https://github.com/thecloudnativewebapp/OidcProxy.Net/wiki/Customization-and-extendability#implementing-a-custom-token-parser)
+* [Filtering the claims displayed in the /.auth/me endpoint](https://github.com/thecloudnativewebapp/OidcProxy.Net/wiki/Customization-and-extendability#filtering-the-claims-displayed-in-the-authme-endpoint)
+* [Implementing a custom authentication callback handler](https://github.com/thecloudnativewebapp/OidcProxy.Net/wiki/Customization-and-extendability#implementing-a-custom-authentication-callback-handler)
+
+--------------------------
+
 The OidcProxy.Net module is built with extendability in mind. It is possible to:
 
 * Implement a custom implementation of the authorization code grant which allows you to connect your app or API to any identity provider you like.
