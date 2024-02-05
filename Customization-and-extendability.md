@@ -1,4 +1,8 @@
---------------------------
+The OidcProxy.Net module is built with extendability in mind. It is possible to:
+
+* Implement a custom implementation of the authorization code grant which allows you to connect your app or API to any identity provider you like.
+* Implement a claim-transformation module which allows you to filter and extend the claims that are displayed in the /me endpoint.
+* Implement a authentication callback handler to process a successful authentication in any way you seem fit.
 
 Table of contents:
 
@@ -8,12 +12,6 @@ Table of contents:
 * [Implementing a custom authentication callback handler](https://github.com/thecloudnativewebapp/OidcProxy.Net/wiki/Customization-and-extendability#implementing-a-custom-authentication-callback-handler)
 
 --------------------------
-
-The OidcProxy.Net module is built with extendability in mind. It is possible to:
-
-* Implement a custom implementation of the authorization code grant which allows you to connect your app or API to any identity provider you like.
-* Implement a claim-transformation module which allows you to filter and extend the claims that are displayed in the /me endpoint.
-* Implement a authentication callback handler to process a successful authentication in any way you seem fit.
 
 ## Implementing a custom authentication handler
 
