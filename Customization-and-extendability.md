@@ -140,6 +140,66 @@ app.UseOidcProxy();
 app.Run();
 ```
 
+## Implementing a custom Token Parser
+
+OidcProxy.Net supports identity providers that are compliant with the OpenId Connect specification out the box. But there are some situations which deviate from the standard. [Reference Tokens](https://identityserver4.readthedocs.io/en/latest/topics/reference_tokens.html) is a good example of this. 
+
+In such a use-case, the `access_token` is not compliant with the [JWT specification](https://datatracker.ietf.org/doc/html/rfc7519). However, this is a valid use case we would want to support. 
+
+That's why the OidcProxy has an interface called `ITokenParser`. This class can be used to convert an opaque string to a claims collection. The interface expects you to implement four things:
+
+* Provide a method that converts the access token to a claims collection
+* Provide a method that converts the id token to a claims collection
+* Provide the name of the `name`-claim
+* Provide the name of the `role`-claim
+
+Implement the class like this:
+
+```csharp
+internal class YourTokenParserImplementation : ITokenParser
+{
+    public string GetNameClaim() => "sub";
+    
+    public string GetRoleClaim() => "role";
+
+    public JwtPayload? ParseAccessToken(string accessToken)
+    {
+        // In case of a reference query, you would query the Identity Provider to
+        // obtain the user-info here and convert it to a claims collection
+
+        // var claims = new[]
+        // {
+        //   new Claim("foo", "bar")
+        // };
+        // 
+        // return new JwtPayload(claims);
+
+        throw new NotImplementedException();
+    }
+
+    public JwtPayload? ParseIdToken(string idToken) 
+    {
+        // In case of a reference query, you would query the Identity Provider to
+        // obtain the user-info here and convert it to a claims collection
+
+        // var claims = new[]
+        // {
+        //   new Claim("foo", "bar")
+        // };
+        // 
+        // return new JwtPayload(claims);
+
+        throw new NotImplementedException();
+    }
+}
+```
+
+Bootstrap the class here:
+
+```csharp
+builder.Services.AddAuth0Proxy(config, o => o.AddTokenParser<YourTokenParserImplementation>());
+```
+
 
 ## Filtering the claims displayed in the /.auth/me endpoint
 
