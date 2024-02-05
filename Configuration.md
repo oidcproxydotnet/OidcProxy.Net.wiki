@@ -10,6 +10,8 @@ Configure the OidcProxy.Net using the following appsettings.json:
     "SessionIdleTimeout": "00:30:00",
     "CustomHostName": "https://www.yoursite.org",
     "CookieName": "foo.bar",
+    "NameClaim": "name",
+    "RoleClaim": "role",
     "Oidc": {
       "ClientId": "{clienid}",
       "ClientSecret": "{clientsecret}",
@@ -45,6 +47,8 @@ The following settings are ___optional___:
 * SessionIdleTimeout
 * CustomHostName
 * CookieName
+* NameClaim
+* RoleClaim
 
 ## ErrorPage
 
@@ -123,6 +127,28 @@ The OidcProxy.Net requires a HTTP session. This session will utilise a cookie. T
    ...
 }
 ```
+
+## NameClaim and RoleClaim
+
+On authentication, the `access_token` is used to populate the `HttpContext.Current.User` object. However, not every `access_token` has the same claim structure. As a result, when you type `HttpContext.Current.User.Name` there is a possibility that it is empty or that it shows an ID. 
+
+This is because, by default, OidcProxy uses the `sub` claim for the username. If this does not suit your needs, you can configure the claim to use to populate the `HttpContext.Current.User` object.
+
+To populate the `HttpContext.Current.User` object, ASP.NET Core needs to know two things:
+* What claim to use for the username
+* What claim to use to determine the roles of the current user
+
+Configure it by setting the following properties in the config:
+
+```JSON
+{
+   ...
+   "NameClaim": "my-custom-claim-name",
+   "RoleClaim": "my-other-custom-claim-name",
+   ...
+}
+```
+
 ## Oidc
 
 To configure OpenId Connect, configure the following settings:
