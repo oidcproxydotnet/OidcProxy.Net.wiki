@@ -5,6 +5,7 @@ Configure the OidcProxy.Net using the following appsettings.json:
 ```json
 {
   "OidcProxy": {
+    "EndpointName": "oidcproxy-endpoints/foo",
     "LandingPage": "/welcome",
     "ErrorPage": "/oops",
     "SessionIdleTimeout": "00:30:00",
@@ -42,6 +43,7 @@ Configure the OidcProxy.Net using the following appsettings.json:
 
 The following settings are ___optional___:
 
+* EndpointName
 * LandingPage
 * ErrorPage
 * SessionIdleTimeout
@@ -49,6 +51,31 @@ The following settings are ___optional___:
 * CookieName
 * NameClaim
 * RoleClaim
+
+## EndpointName
+
+By default, OidcProxy.Net uses the following endpoints to authenticate users and to end the http-session:
+
+* [GET] /.auth/login (to initiate the authentication process)
+* [GET] /.auth/login/callback (receives the authorization code from the Identity Provider)
+* [GET] /.auth/me (user-info)
+* [GET] /.auth/end-session (to initiate the end-session process)
+
+Assume you need to change that address, you can use the `EndpointName` config option.
+
+```json
+{
+   ...
+    "EndpointName": "xyz/foo",
+   ...
+}
+```
+
+This will change the OidcProxy endpoints to the following:
+* [GET] /xyz/foo/login 
+* [GET] /xyz/foo/login/callback 
+* [GET] /xyz/foo/me 
+* [GET] /xyz/foo/end-session 
 
 ## ErrorPage
 
