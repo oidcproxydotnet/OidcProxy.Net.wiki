@@ -15,10 +15,6 @@ Previous versions of the OidcProxy had a bug: in some cases, exchanging the code
 
 To fix this, the `openid` scope and the `offline_access` are now always included in the token-request, however.. In some cases, with OpenIddict, this causes an issue: "The 'scope' parameter is not valid in this context."
 
-The details can be found in this commit: 
-
-
-
 Previous versions of OidcProxy had a bug: in some cases, the code exchange for a token was inaccurately executed. When the `openid` scope and the `offline_access` scope were not configured, these scopes were omitted from the token request. As a result, when requesting the token, some identity providers failed to return an `id_token` or a `refresh_token`. This led to the software triggering an exception upon attempting to renew the access_token, causing it to expire after approximately an hour.
 
 To address this issue, the `openid` scope and the `offline_access` scope are now consistently included in the token request. However, in certain cases, particularly with OpenIddict, a new issue arises. Authentication causes an issue: "The 'scope' parameter is not valid in this context."
