@@ -11,7 +11,7 @@ OidcProxy.Net.OpenIdConnect.OpenIdConnectIdentityProvider.GetTokenAsync(string r
 ```
 
 ## What's causing the issue?
-Previous versions of the OidcProxy had a bug: in some cases, exchanging the code for a token was done incorrectly. If the `openid` scope and the `offline_access` scope were not set in the config, these scopes were not included in the token-request. Consequently, when requesting the token, not all identity providers returned an `id_token` nor a `refresh_token` causing the renewal of the `access_token` to expire after an hour or so. 
+Previous versions of the OidcProxy had a bug: in some cases, exchanging the code for a token was done incorrectly. If the `openid` scope and the `offline_access` scope were not set in the config, these scopes were not included in the token-request. Consequently, when requesting the token, not all identity providers returned an `id_token` nor a `refresh_token` causing the software to throw an exception upon renewal of the `access_token` to expire after an hour or so. 
 
 To fix this, the `openid` scope and the `offline_access` are now always included in the token-request, however.. In some cases, with OpenIddict, this causes an issue: "The 'scope' parameter is not valid in this context."
 
