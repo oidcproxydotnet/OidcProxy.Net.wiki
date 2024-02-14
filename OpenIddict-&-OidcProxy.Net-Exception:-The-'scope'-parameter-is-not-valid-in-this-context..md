@@ -25,3 +25,4 @@ options
    .RemoveEventHandler(OpenIddictServerHandlers.Exchange.ValidateScopeParameter.Descriptor);
 ```
 
+Check out an example-OpenIddict-server here: https://github.com/thecloudnativewebapp/OidcProxy.Net/tree/main/docs/demos/spa-bffs/openiddict/OpenIdDictServer
