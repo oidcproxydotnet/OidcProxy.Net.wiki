@@ -21,7 +21,7 @@ builder.Services.AddSecurityBff(o =>
 });
 ```
 
-### How to reproduce this error
+## How to reproduce this error
 
 To reproduce the error, the `Domain` needs to be missing:
 
@@ -111,7 +111,7 @@ builder.Services.AddSecurityBff(o =>
 
 In order to get an access token with a payload, you need to provide a value for `audience`.
 
-### How to reproduce this error
+## How to reproduce this error
 
 To reproduce the error, the `Audience` needs to be missing:
 
@@ -188,7 +188,7 @@ builder.Services.AddSecurityBff(o =>
 });
 ```
 
-### How to reproduce this error
+## How to reproduce this error
 
 To reproduce the error, the `ClientSecret` needs to be missing:
 
@@ -293,7 +293,7 @@ builder.Services.AddSecurityBff(o =>
 });
 ```
 
-### How to reproduce this error
+## How to reproduce this error
 
 To reproduce the error, the `ClientId` needs to be missing:
 
@@ -388,7 +388,7 @@ builder.Services.AddSecurityBff(o =>
 });
 ```
 
-### How to reproduce this error
+## How to reproduce this error
 
 To reproduce the error, the `ClientId` needs to be missing:
 
@@ -745,7 +745,7 @@ builder.Services.AddSecurityBff(o =>
 });
 ```
 
-### How to reproduce this error
+## How to reproduce this error
 
 To reproduce the error, the `ClientSecret` needs to be missing:
 
@@ -837,7 +837,7 @@ builder.Services.AddSecurityBff(o =>
 });
 ```
 
-### How to reproduce this error
+## How to reproduce this error
 
 To reproduce the error, the `Authority` needs to be missing:
 
@@ -957,7 +957,7 @@ builder.Services.AddSecurityBff(o =>
 });
 ```
 
-### How to reproduce this error
+## How to reproduce this error
 
 To reproduce the error, the `ClientId` needs to be missing:
 
