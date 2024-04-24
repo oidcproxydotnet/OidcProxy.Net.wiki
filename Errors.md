@@ -1,8 +1,8 @@
 # GCN-A-1701a00d8c56
 
-> GCN-A-1701a00d8c56: Unable to start GoCloudNative.Bff. Invalid Auth0 Domain. Configure the domain in the appsettings.json or program.cs file and try again.
+> GCN-A-1701a00d8c56: Unable to start OidcProxy.Net. Invalid Auth0 Domain. Configure the domain in the appsettings.json or program.cs file and try again.
 
-The GoCloudNative BFF is an authentication gateway. As a result, you must configure an identity provider (correctly) for it to start.
+The OidcProxy is an authentication gateway. As a result, you must configure an identity provider (correctly) for it to start.
 
 To bootstrap the BFF, load the identity provider configuration from the `appsettings.json`:
 
@@ -88,11 +88,11 @@ To find the correct value for `domain`
 
 # GCN-A-fe95cf8c11ae
 
-> GCN-A-fe95cf8c11ae: Unable to start GoCloudNative.Bff. Invalid audience. Configure the audience in the appsettings.json or program.cs file and try again.
+> GCN-A-fe95cf8c11ae: Unable to start OidcProxy.Net. Invalid audience. Configure the audience in the appsettings.json or program.cs file and try again.
 
-The GoCloudNative BFF is an authentication gateway. As a result, you must configure an identity provider (correctly) for it to start.
+The OidcProxy.Net is an authentication gateway. As a result, you must configure an identity provider (correctly) for it to start.
 
-To bootstrap the BFF, load the identity provider configuration from the `appsettings.json`:
+To bootstrap the Proxy, load the identity provider configuration from the `appsettings.json`:
 
 ```csharp
 
@@ -168,11 +168,11 @@ To find the correct value for `audience`
 
 # GCN-AZ-427413a281d9
 
-> GCN-AZ-427413a281d9: Unable to start GoCloudNative.Bff. Invalid client_secret. Configure the client_secret in the appsettings.json or program.cs file and try again.
+> GCN-AZ-427413a281d9: Unable to start OidcProxy.Net. Invalid client_secret. Configure the client_secret in the appsettings.json or program.cs file and try again.
 
-The GoCloudNative BFF is an authentication gateway. As a result, you must configure an identity provider (correctly) for it to start.
+The OidcProxy.Net is an authentication gateway. As a result, you must configure an identity provider (correctly) for it to start.
 
-To bootstrap the BFF, load the identity provider configuration from the `appsettings.json`:
+To bootstrap the proxy, load the identity provider configuration from the `appsettings.json`:
 
 ```csharp
 //...
@@ -272,11 +272,11 @@ To find the correct value for the `ClientSecret` variable,
 
 # GCN-AZ-42d458c58299
 
-> GCN-AZ-42d458c58299: Unable to start GoCloudNative.Bff. Invalid TenantId. Configure the TenantId in the appsettings.json or program.cs file and try again.
+> GCN-AZ-42d458c58299: Unable to start OidcProxy.Net. Invalid TenantId. Configure the TenantId in the appsettings.json or program.cs file and try again.
 
-The GoCloudNative BFF is an authentication gateway. As a result, you must configure an identity provider (correctly) for it to start.
+The OidcProxy is an authentication gateway. As a result, you must configure an identity provider (correctly) for it to start.
 
-To bootstrap the BFF, load the identity provider configuration from the `appsettings.json`:
+To bootstrap the proxy, load the identity provider configuration from the `appsettings.json`:
 
 ```csharp
 
@@ -367,11 +367,11 @@ To find the correct value for the `TenantId` variable,
 
 # GCN-AZ-e9ba6693bb0e
 
-> GCN-AZ-e9ba6693bb0e: Unable to start GoCloudNative.Bff. Invalid client_id. Configure the client_id in the appsettings.json or program.cs file and try again.
+> GCN-AZ-e9ba6693bb0e: Unable to start OidcProxy.Net. Invalid client_id. Configure the client_id in the appsettings.json or program.cs file and try again.
 
-The GoCloudNative BFF is an authentication gateway. As a result, you must configure an identity provider (correctly) for it to start.
+The OidcProxy is an authentication gateway. As a result, you must configure an identity provider (correctly) for it to start.
 
-To bootstrap the BFF, load the identity provider configuration from the `appsettings.json`:
+To bootstrap the proxy, load the identity provider configuration from the `appsettings.json`:
 
 ```csharp
 
@@ -471,9 +471,9 @@ To find the correct value for the `ClientId` variable,
 
 # GCN-B-66b217e55cd6
 
-> GCN-G-66b217e55cd6: Failed to start GoCloudNative.BFF. Registering multiple identity providers of the same type is not supported.
+> GCN-G-66b217e55cd6: Failed to start OidcProxy.Net. Registering multiple identity providers of the same type is not supported.
 
-The GoCloudNative.Authentication.BFF was designed with extensibility in mind. We offer standard implementations for common identity providers. But we also want to allow integration with other identity providers.
+The OidcProxy was designed with extensibility in mind. We offer standard implementations for common identity providers. But we also want to allow integration with other identity providers.
 
 Integrating with identity providers is done by implementing the `IIdentityProvider` interface and registring it like so:
 
@@ -532,13 +532,13 @@ builder.Services.AddSecurityBff(o =>
 
 # GCN-B-7072e626c679
 
-> GCN-B-7072e626c679: Failed to start GoCloudNative.BFF. Registering the same options type is not supported.
+> GCN-B-7072e626c679: Failed to start OidcProxy.Net. Registering the same options type is not supported.
 
 # GCN-B-66b217e55cd6
 
-> GCN-G-66b217e55cd6: Failed to start GoCloudNative.BFF. Registering multiple identity providers of the same type is not supported.
+> GCN-G-66b217e55cd6: Failed to start OidcProxy.Net. Registering multiple identity providers of the same type is not supported.
 
-The GoCloudNative.Authentication.BFF is built with extensibility in mind. We offer standard implementations for common identity providers. But we also want to allow integration with other identity providers.
+The OidcProxy.Net is built with extensibility in mind. We offer standard implementations for common identity providers. But we also want to allow integration with other identity providers.
 
 Integrating with identityproviders is done by implementing the `IIdentityProvider` interface and registring it. To register it, you must provide a unique configuration object. This object is meant for configuration values and must be of a unique type per implementation of IIdentityProvider.
 
@@ -590,7 +590,7 @@ builder.Services.AddSecurityBff(o =>
 }
 ```
 
-Another way to cause the issue is by configuring one of GoCloudNative.Authentication.Bff's identity providers and use the config of it for your custom identity provider. For example:
+Another way to cause the issue is by configuring one of OidcProxy.Net's identity providers and use the config of it for your custom identity provider. For example:
 
 ```csharp
 var builder = WebApplication.CreateBuilder(args);
@@ -660,9 +660,9 @@ builder.Services.AddSecurityBff(o =>
 
 # GCN-B-f204c0800192
 
-> GCN-G-f204c0800192: Failed to start GoCloudNative.BFF. Registering multiple TIdentityProvider types on the same endpoint is not supported. Remove one of the IdentityProviderConfigurations or configure another endpointName.
+> GCN-G-f204c0800192: Failed to start OidcProxy.Net. Registering multiple TIdentityProvider types on the same endpoint is not supported. Remove one of the IdentityProviderConfigurations or configure another endpointName.
 
-It is possible to configure multiple identity providers with GoCloudNative.BFF. This supports the following use case, for example:
+It is possible to configure multiple identity providers with OidcProxy.Net. This supports the following use case, for example:
 
 Assume you are building a webshop. Customers log in to see the status of the orders via /my-account/login. They log in with Google via Auth0. Back-office employees log in to see what has been ordered so they can prepare the shipment. They log via /back-office/login. They log in via Azure Active directory.
 
@@ -724,11 +724,11 @@ Define the endpoints explicitly like in the first example.
 
 # GCN-O-427413a281d9
 
-> GCN-O-427413a281d9: Unable to start GoCloudNative.Bff. Invalid client_secret. Configure the client_secret in the appsettings.json or program.cs file and try again.
+> GCN-O-427413a281d9: Unable to start OidcProxy.Net. Invalid client_secret. Configure the client_secret in the appsettings.json or program.cs file and try again.
 
-The GoCloudNative BFF is an authentication gateway. As a result, you must configure an identity provider (correctly) for it to start.
+The OidcProxy.Net is an authentication gateway. As a result, you must configure an identity provider (correctly) for it to start.
 
-To bootstrap the BFF, load the identity provider configuration from the `appsettings.json`:
+To bootstrap the proxy, load the identity provider configuration from the `appsettings.json`:
 
 ```csharp
 
@@ -816,11 +816,11 @@ and restart the BFF.
 
 # GCN-O-e0180c31edd7
 
-> GCN-O-e0180c31edd7: Unable to start GoCloudNative.Bff. Invalid authority. Configure the authority in the appsettings.json or program.cs file and try again.
+> GCN-O-e0180c31edd7: Unable to start OidcProxy.Net. Invalid authority. Configure the authority in the appsettings.json or program.cs file and try again.
 
-The GoCloudNative BFF is an authentication gateway. As a result, you must configure an identity provider (correctly) for it to start.
+The OidcProxy.Net is an authentication gateway. As a result, you must configure an identity provider (correctly) for it to start.
 
-To bootstrap the BFF, load the identity provider configuration from the `appsettings.json`:
+To bootstrap the OidcProxy, load the identity provider configuration from the `appsettings.json`:
 
 ```csharp
 
@@ -936,11 +936,11 @@ and restart the BFF.
 
 # GCN-O-e9ba6693bb0e
 
-> GCN-O-e9ba6693bb0e: Unable to start GoCloudNative.Bff. Invalid client_id. Configure the client_id in the appsettings.json or program.cs file and try again.
+> GCN-O-e9ba6693bb0e: Unable to start OidcProxy.Net. Invalid client_id. Configure the client_id in the appsettings.json or program.cs file and try again.
 
-The GoCloudNative BFF is an authentication gateway. As a result, you must configure an identity provider (correctly) for it to start.
+The OidcProxy is an authentication gateway. As a result, you must configure an identity provider (correctly) for it to start.
 
-To bootstrap the BFF, load the identity provider configuration from the `appsettings.json`:
+To bootstrap the OidcProxy, load the identity provider configuration from the `appsettings.json`:
 
 ```csharp
 
