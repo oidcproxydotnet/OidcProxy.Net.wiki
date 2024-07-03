@@ -167,11 +167,7 @@ Implement the class like this:
 ```csharp
 internal class YourTokenParserImplementation : ITokenParser
 {
-    public string GetNameClaim() => "sub";
-    
-    public string GetRoleClaim() => "role";
-
-    public JwtPayload? ParseAccessToken(string accessToken)
+    public JwtPayload? ParseJwtPayload(string accessToken)
     {
         // In case of a reference query, you would query the Identity Provider to
         // obtain the user-info here and convert it to a claims collection
