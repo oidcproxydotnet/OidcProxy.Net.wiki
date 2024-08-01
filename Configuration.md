@@ -5,8 +5,12 @@ Configure the OidcProxy.Net using the following appsettings.json:
 ```json
 {
   "OidcProxy": {
+    "AlwaysRedirectToHttps": true,
+    "AllowAnonymousAccess": false,
     "EndpointName": "oidcproxy-endpoints/foo",
     "LandingPage": "/welcome",
+    "EnableUserPreferredLandingPages": true,
+    "AllowedLandingPages": [ "/welcome" , "/hello" ],
     "ErrorPage": "/oops",
     "SessionIdleTimeout": "00:30:00",
     "CustomHostName": "https://www.yoursite.org",
@@ -43,14 +47,25 @@ Configure the OidcProxy.Net using the following appsettings.json:
 
 The following settings are ___optional___:
 
-* EndpointName
-* LandingPage
-* ErrorPage
-* SessionIdleTimeout
-* CustomHostName
+* AllowAnonymousAccess
+* AllowedLandingPages
+* AlwaysRedirectToHttps
 * CookieName
+* CustomHostName
+* EnableUserPreferredLandingPages
+* EndpointName
+* ErrorPage
+* LandingPage
 * NameClaim
 * RoleClaim
+* SessionIdleTimeout
+
+## AlwaysRedirectToHttps
+
+## AllowAnonymousAccess
+By default, the proxy allows access to any resource. However, the proxy can also be configured to deny any request by default and redirect the user to the sign-in page if the user hasn't authenticated yet. 
+
+`AllowAnonymousAccess` is a boolean value and accepts the values `true` and `false`.
 
 ## EndpointName
 
@@ -77,6 +92,8 @@ This will change the OidcProxy endpoints to the following:
 * [GET] /xyz/foo/me 
 * [GET] /xyz/foo/end-session 
 
+`EndPointName` is a string and accepts the values `null` and path strings without anchors and querystrings.
+
 ## ErrorPage
 
 Configuring this setting is __optional__.
@@ -94,6 +111,8 @@ Assume the host address is `www.yoursite.com` and the following value has been c
 ```
 
 In this case, the user will be forwarded to the following URL when an error occurs while logging in: `https://www.yoursite.com/oops?error=foo&errordescription=lorum%20ipsum%20dolar%20sit%20amet`
+
+`ErrorPage` is a string and it accepts `null` and a path to a page or an endpoint. It does not accept urls to another domain.
 
 ## LandingPage
 
@@ -125,6 +144,8 @@ The `SessionIdleTimeout` is a timespan, to configure it, use the following JSON:
 }
 ```
 
+`SessionIdleTimeout` is a timespan. It accepts `null` and strings in this format: "hh:mm:ss"
+
 ## CustomHostName
 
 Configuring this setting is __optional__.
@@ -140,6 +161,8 @@ The value of the `redirect_uri` is generated automatically by the software. Howe
    ...
 }
 ```
+
+`CustomHostName` is a Uri and accepts `null` and full fledged uris including the protocol (e.g. https://yoursite, http://yoursite.com)
 
 ## CookieName
 
