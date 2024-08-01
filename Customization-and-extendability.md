@@ -133,7 +133,11 @@ using OidcProxy.Net.ModuleInitializers;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddOidcProxy<LegacyIdentityProvider>();
+var config = var config = builder.Configuration
+    .GetSection("OidcProxy")
+    .Get<LegacyServerConfig>();
+
+builder.Services.AddOidcProxy<LegacyIdentityProvider, LegacyServerConfig>(config);
 
 var app = builder.Build();
 
