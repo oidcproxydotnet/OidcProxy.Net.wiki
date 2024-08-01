@@ -62,6 +62,17 @@ The following settings are ___optional___:
 * SessionIdleTimeout
 
 ## AlwaysRedirectToHttps
+The OidcProxy obtains access tokens using the [Authorization Code Grant](https://oauth.net/2/grant-types/authorization-code/). Consequently, the authorization server redirects to Proxy after the user has authenticated. Where to redirect to is defined in the initial authorize-request to the authorization server.
+
+Since this redirect contains sensitive information, it is highly recommended never to redirect to an `http://` scheme. So, by default, OidcProxy.Net ensures the user is always redirected to `https://`. 
+
+Example scenario: 
+* A site runs on two urls: http://mysite.com and https://mysite.com.
+* The user navigates http://mysite.com and clicks 'sign in'
+* The user signs in
+* The user is redirected to https://mysite.com
+
+`AlwaysRedirectToHttps` is a boolean value that accepts null, `true`, and `false`.
 
 ## AllowAnonymousAccess
 By default, the proxy allows access to any resource. However, the proxy can also be configured to deny any request by default and redirect the user to the sign-in page if the user hasn't authenticated yet. 
