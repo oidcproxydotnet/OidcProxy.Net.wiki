@@ -7,6 +7,7 @@ Configure the OidcProxy.Net using the following appsettings.json:
   "OidcProxy": {
     "AlwaysRedirectToHttps": true,
     "AllowAnonymousAccess": false,
+    "Mode": "Proxy",
     "EndpointName": "oidcproxy-endpoints/foo",
     "LandingPage": "/welcome",
     "EnableUserPreferredLandingPages": true,
@@ -129,6 +130,12 @@ Assume the host address is `www.yoursite.com` and the following value has been c
 ```
 
 After a successful login, the user will be redirected to `https://www.yoursite.com/welcome`.
+
+## Mode
+
+By default, OidcProxy.Net forwards any request down stream using Yarp. However, it is also possible to disable this and use OidcProxy.Net to authenticate the end-user only. In this scenario, usually, calls down-stream are implemented explicitly. 
+
+`Mode` is an enum and has two values: `Proxy` (default) and `AuthenticateOnly`.
 
 ## SessionIdleTimeout
 
