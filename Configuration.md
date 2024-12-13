@@ -263,6 +263,7 @@ To configure Auth0, configure the following settings:
       "ClientSecret": "$3cr3t",
       "Domain": "test.eu.auth0.com",
       "Audience": "https://www.yoursite.com/api",
+      "UseOidcLogoutEndpoint": false,
       "Scopes": [
          "openid",
          "profile",
@@ -285,6 +286,9 @@ The following settings are __optional__:
 
 * Scopes
 * FederatedLogout
+* UseOidcLogoutEndpoint
+
+When `UseOidcLogoutEndpoint` is set to `true`, the user will be redirected to the [OIDC logout](https://auth0.com/docs/authenticate/login/logout/log-users-out-of-auth0) endpoint in Auth0. Both options use the `PostLogoutRedirectEndpoint` option to build the Redirect Uri.
 
 ## EntraId
 
