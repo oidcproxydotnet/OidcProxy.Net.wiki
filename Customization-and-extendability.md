@@ -299,3 +299,31 @@ builder.Services.AddOidcProxy(config, o =>
 });
 ```
 
+## Applying custom redirect-logic
+
+The OidcProxy uses a implementation of IRedirectUriFactory to determine what the `redirect_uri` of the authorize request. By default, the OidcProxy will redirect to https://{current-url}/.auth/login/redirect. However, in some cases (e.g. running virtual directories in IIS) that doesn't work. In that case, it is possible to override the `IRedirectUriFactory` like so:
+
+```csharp
+using OidcProxy.Net.OpenIdConnect;
+
+namespace Your.App;
+
+public class YourRedirectUriFctory : IRedirectUriFactory
+{
+    public string DetermineHostName(HttpContext context)
+    {
+        return "https://www.yourdomain.com/your-web-app";
+    }
+
+    public string DetermineRedirectUri(HttpContext context, PathString endpointName)
+    {{
+        return "https://www.yourdomain.com/your-web-app/.auth/login/redirect";
+    }
+}
+```
+
+Register your custom `IRedirectUriFactory`  in the `Program.cs` as demonstrated in the following snippet:
+
+```csharp
+builder.Services.AddOidcProxy(config!, o => o.AddRedirectUriFactory<YourRedirectUriFctory>());
+```
