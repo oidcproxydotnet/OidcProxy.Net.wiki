@@ -13,7 +13,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 var config = builder.Configuration.GetSection("Auth0");
 
-builder.Services.AddSecurityBff(o =>
+builder.Services.AddOidcProxy(o =>
 {
     o.ConfigureAuth0(config);
     
@@ -101,7 +101,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 var config = builder.Configuration.GetSection("Auth0");
 
-builder.Services.AddSecurityBff(o =>
+builder.Services.AddOidcProxy(o =>
 {
     o.ConfigureAuth0(config);
     
@@ -180,7 +180,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 var config = builder.Configuration.GetSection("Azure");
 
-builder.Services.AddSecurityBff(o =>
+builder.Services.AddOidcProxy(o =>
 {
     o.ConfigureAzureAd(config);
     
@@ -285,7 +285,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 var config = builder.Configuration.GetSection("Azure");
 
-builder.Services.AddSecurityBff(o =>
+builder.Services.AddOidcProxy(o =>
 {
     o.ConfigureAzureAd(config);
     
@@ -380,7 +380,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 var config = builder.Configuration.GetSection("Azure");
 
-builder.Services.AddSecurityBff(o =>
+builder.Services.AddOidcProxy(o =>
 {
     o.ConfigureAzureAd(config);
     
@@ -484,7 +484,7 @@ var config = builder.Configuration
     .GetSection("Oidc")
     .Get<OpenIdConnectConfig>();
 
-builder.Services.AddSecurityBff(o =>
+builder.Services.AddOidcProxy(o =>
 {
     o.RegisterIdentityProvider<OpenIdConnectIdentityProvider, OpenIdConnectConfig>(config);
 }
@@ -495,7 +495,7 @@ A shorthand for this is:
 ```csharp
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddSecurityBff(o =>
+builder.Services.AddOidcProxy(o =>
 {
     o.ConfigureOpenIdConnect(builder.Configuration.GetSection("Oidc"));
 }
@@ -508,7 +508,7 @@ What causes this error is the fact that the same type of identityprovider is bei
 ```csharp
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddSecurityBff(o =>
+builder.Services.AddOidcProxy(o =>
 {
     o.ConfigureOpenIdConnect(builder.Configuration.GetSection("Idp1"));
     o.ConfigureOpenIdConnect(builder.Configuration.GetSection("Idp2")); // this line raises the error
@@ -523,7 +523,7 @@ To resolve the error, remove one of the registrations:
 ```csharp
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddSecurityBff(o =>
+builder.Services.AddOidcProxy(o =>
 {
     o.ConfigureOpenIdConnect(builder.Configuration.GetSection("Idp1"));
     // ~~o.ConfigureOpenIdConnect(builder.Configuration.GetSection("Idp2"));~~ remove this line
@@ -580,7 +580,7 @@ var config2 = builder.Configuration
     .GetSection("Bar")
     .Get<FooConfig>();
 
-builder.Services.AddSecurityBff(o =>
+builder.Services.AddOidcProxy(o =>
 {
     o.RegisterIdentityProvider<FooIdentityProvider, FooConfig>(config1, "foo");
 
@@ -599,7 +599,7 @@ var config1 = builder.Configuration
     .GetSection("Foo")
     .Get<OpenIdConnectConfig>();
 
-builder.Services.AddSecurityBff(o =>
+builder.Services.AddOidcProxy(o =>
 {
     o.ConfigureOpenIdConnect(builder.Configuration.GetSection("Oidc"));
 
@@ -651,7 +651,7 @@ var config2 = builder.Configuration
     .GetSection("Bar")
     .Get<BarConfig>();
 
-builder.Services.AddSecurityBff(o =>
+builder.Services.AddOidcProxy(o =>
 {
     o.RegisterIdentityProvider<FooIdentityProvider, FooConfig>(config1, "foo");
     o.RegisterIdentityProvider<BarIdentityProvider, BarConfig>(config2, "bar"); 
@@ -671,7 +671,7 @@ To configure this, write the following code:
 ```csharp
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddSecurityBff(o =>
+builder.Services.AddOidcProxy(o =>
 {
     o.ConfigureAuth0(builder.Configuration.GetSection("Auth0"), "my-account");
     o.ConfigureAzureAd(builder.Configuration.GetSection("AzureAd"), "back-office");
@@ -687,7 +687,7 @@ Scenario 1: Register multiple identityproviders without defining the endpoint ex
 ```csharp
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddSecurityBff(o =>
+builder.Services.AddOidcProxy(o =>
 {
     o.ConfigureAuth0(builder.Configuration.GetSection("Auth0"));
     // This registers Auth0 
@@ -704,7 +704,7 @@ builder.Services.AddSecurityBff(o =>
 ```csharp
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddSecurityBff(o =>
+builder.Services.AddOidcProxy(o =>
 {
     o.ConfigureAuth0(builder.Configuration.GetSection("Auth0"), "foo");
     // This registers Auth0 
@@ -737,7 +737,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 var config = builder.Configuration.GetSection("Oidc");
 
-builder.Services.AddSecurityBff(o =>
+builder.Services.AddOidcProxy(o =>
 {
     o.ConfigureOpenIdConnect(config);
     
@@ -829,7 +829,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 var config = builder.Configuration.GetSection("Oidc");
 
-builder.Services.AddSecurityBff(o =>
+builder.Services.AddOidcProxy(o =>
 {
     o.ConfigureOpenIdConnect(config);
     
@@ -932,7 +932,7 @@ Configure the `Authority` correctly:
   },
 ```
 
-and restart the BFF.
+and restart the OidcProxy.
 
 # GCN-O-e9ba6693bb0e
 
@@ -949,7 +949,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 var config = builder.Configuration.GetSection("Oidc");
 
-builder.Services.AddSecurityBff(o =>
+builder.Services.AddOidcProxy(o =>
 {
     o.ConfigureOpenIdConnect(config);
     
@@ -1024,4 +1024,88 @@ Configure the `ClientId` correctly:
   },
 ```
 
-and restart the BFF.
+and restart the OidcProxy.
+
+
+# GCN-O-1700faa58fdf
+
+> GCN-O-1700faa58fdf: Unable to start OidcProxy.Net. Invalid hostname. Configure the hostname in the appsettings.json or program.cs file and try again.
+
+Upon successful authentication, the identity provider must redirect the user to the OidcProxy. It does so by using the `redirect_uri` that is provided by the OidcProxy in the /authorize request. The compose this `redirect_uri`, OidcProxy.Net must be aware of the URI where the proxy is hosted.
+
+|| For security-reasons, from version 6.0.0 onwards, you must configure on what address the OidcProxy is hosted *explicitly*. 
+
+To bootstrap the OidcProxy, load the identity provider configuration from the `appsettings.json`:
+
+```csharp
+
+//...
+var builder = WebApplication.CreateBuilder(args);
+
+var config = builder.Configuration.GetSection("Oidc");
+
+builder.Services.AddOidcProxy(config);
+```
+
+## How to reproduce this error
+
+To reproduce the error, the `Hostname` needs to be missing:
+
+```json
+{
+  "Oidc": {
+    "ClientId": "test",
+    "ClientSecret": "{yourClientSecret}",
+    "Authority": "https://{yourAuthority}",
+    "Scopes": [
+      "openid", "profile", "offline_access"
+    ]
+  },
+}
+```
+
+or empty:
+
+```json
+  "Hostname": "",
+  "Oidc": {
+    "ClientId": "test",
+    "ClientSecret": "{yourClientSecret}",
+    "Authority": "https://{yourAuthority}",
+    "Scopes": [
+      "openid", "profile", "offline_access"
+    ]
+  },
+```
+
+
+or incorrect casing:
+
+```json
+  "hostname": "https://foo.bar",
+  "Oidc": {
+    "ClientId": "test",
+    "ClientSecret": "{yourClientSecret}",
+    "Authority": "https://{yourAuthority}",
+    "Scopes": [
+      "openid", "profile", "offline_access"
+    ]
+  },
+```
+
+## Solution
+Configure the `Hostname` correctly:
+
+```json
+  "Hostname": "https://foo.bar",
+  "Oidc": {
+    "ClientId": "test",
+    "ClientSecret": "{yourClientSecret}",
+    "Authority": "https://{yourAuthority}",
+    "Scopes": [
+      "openid", "profile", "offline_access"
+    ]
+  },
+```
+
+and restart the OidcProxy.
